@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>샘플 사이트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 가볍고 친근한 테스트 페이지
+   IDEA: 클라우드 컨테이너에서 띄운 첫 웹 페이지
+   PICTURE: 큰 클릭 카운터 숫자
+   COLOUR and TYPE: 진한 파랑 + 흰색 + 산호색 포인트, Noto Sans KR
+   LAYOUT: 한 화면, 가운데 정렬 한 단 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a2e);--ink:light-dark(#1b2333,#eef2fa);--band:light-dark(#1f3fa8,#16295e);--acc:#ff6f59;--mute:light-dark(#5b6578,#a3adc2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+header{background:var(--band);color:#fff}
+header .in,main{max-width:720px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;opacity:.85;font-size:17px}
+.card{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px 16px;text-align:center}
+.num{font-size:clamp(72px,18vw,140px);font-weight:700;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;transition:transform .15s}
+.num.pop{transform:scale(1.08)}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 22px;border-radius:10px;border:2px solid var(--band);background:var(--band);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--mute)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;margin:0}
+@media(prefers-reduced-motion:reduce){.num{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <h1>안녕하세요 👋</h1>
+  <p>클라우드 컨테이너에서 만든 샘플 사이트를 아티팩트로 올린 페이지입니다.</p>
+</div></header>
+<main class="band">
+  <div class="card">
+    <div class="num" id="c">0</div>
+    <div class="row">
+      <button id="plus">클릭 +1</button>
+      <button id="reset" class="ghost">초기화</button>
+    </div>
+    <p class="note">숫자는 이 브라우저에만 저장됩니다.</p>
+  </div>
+</main>
+<script>
+{
+  const c=document.getElementById('c');
+  let n=0;
+  try{n=+localStorage.getItem('n')||0}catch(e){}
+  const show=()=>{c.textContent=n;try{localStorage.setItem('n',n)}catch(e){}};
+  show();
+  document.getElementById('plus').addEventListener('click',()=>{n++;show();c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),150)});
+  document.getElementById('reset').addEventListener('click',()=>{n=0;show()});
+}
+</script>
+</body>
+</html>
